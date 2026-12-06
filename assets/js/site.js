@@ -9,7 +9,7 @@ function setTheme(theme) {
   root.dataset.theme = theme;
   themeButton.innerHTML = night ? '<span aria-hidden="true">☀</span> Day' : '<span aria-hidden="true">☾</span> Night';
   themeButton.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode");
-  document.querySelector('meta[name="theme-color"]').content = night ? "#11121a" : "#f8f6f1";
+  document.querySelector('meta[name="theme-color"]').content = night ? "#000000" : "#e8f4ff";
 }
 setTheme(root.dataset.theme);
 themeButton.hidden = false;
@@ -76,12 +76,13 @@ nav.addEventListener("click", event => {
   const link = event.target.closest("a");
   if (!link || menu.hidden) return;
   closeMenu();
+  if (!link.getAttribute("href").startsWith("#")) return;
   const section = document.querySelector(link.hash);
   section.setAttribute("tabindex", "-1");
   section.focus({ preventScroll: true });
 });
 
-const navLinks = Array.from(nav.querySelectorAll("a"));
+const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
 const sections = navLinks.map(link => document.querySelector(link.hash));
 const progress = document.querySelector("#progress");
 let scrollFrame = 0;
@@ -168,6 +169,28 @@ if (typeof dialog.showModal === "function") {
   dialog.addEventListener("close", () => photoTrigger?.focus({ preventScroll: true }));
 }
 
+const pageSky = document.querySelector(".night-sky");
+const pageStars = pageSky.getContext("2d");
+function drawPageSky() {
+  if (!pageStars) return;
+  const width = pageSky.clientWidth;
+  const height = pageSky.clientHeight;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  pageSky.width = Math.round(width * ratio);
+  pageSky.height = Math.round(height * ratio);
+  pageStars.setTransform(ratio, 0, 0, ratio, 0, 0);
+  for (let i = 0; i < Math.round(width * height / 3200); i += 1) {
+    const brightness = Math.random();
+    pageStars.fillStyle = i % 4 === 0 ? "#ffdfc1" : "#dce8ff";
+    pageStars.globalAlpha = .19 + brightness * .48;
+    pageStars.beginPath();
+    pageStars.arc(Math.random() * width, Math.random() * height, .42 + brightness ** 5 * 1.28, 0, 2 * Math.PI);
+    pageStars.fill();
+  }
+}
+drawPageSky();
+if ("ResizeObserver" in window) new ResizeObserver(drawPageSky).observe(pageSky);
+
 const hero = document.querySelector("#home");
 const disc = document.querySelector("#nasa-disc");
 const pulsar = document.querySelector("#nasa-pulsar");
@@ -191,18 +214,42 @@ function resizeSky() {
   stars.width = Math.round(skyWidth * skyRatio);
   stars.height = Math.round(skyHeight * skyRatio);
 }
-function paintStars(flight) {
+function paintStars(progress, flight) {
   if (!sky || flight <= 0) return;
   sky.setTransform(skyRatio, 0, 0, skyRatio, 0, 0);
   sky.clearRect(0, 0, skyWidth, skyHeight);
-  const zoom = 2.65 - 1.8 * ease(flight);
+  const midpoint = .5;
+  const pivotX = skyWidth * .57;
+  const pivotY = skyHeight * .5;
+  const zoomAt = point => 1.53 - 1.19 * ease(2 * Math.min(point, 1 - point));
+  const travelDirection = Math.sign(destination - progress);
+  const earlier = Math.max(0, Math.min(1, progress - travelDirection * .12));
+  const zoom = zoomAt(progress);
+  const tailZoom = zoomAt(earlier);
   for (const star of points) {
-    const scale = zoom / (star.depth + .46);
-    const x = skyWidth * (.57 + star.x * scale / 2);
-    const y = skyHeight * (.5 + star.y * scale / 2);
-    const radius = star.size * (1.17 - star.depth * .55);
+    const depthScale = 1 / (star.depth + .35);
+    const dx = star.x * skyWidth * .5 * depthScale;
+    const dy = star.y * skyHeight * .5 * depthScale;
+    const x = pivotX + dx * zoom;
+    const y = pivotY + dy * zoom;
+    const tailX = pivotX + dx * tailZoom;
+    const tailY = pivotY + dy * tailZoom;
+    const radius = star.size * (1.08 - star.depth * .48);
+    const brightness = 1 - star.depth * .6;
+    if (Math.hypot(x - tailX, y - tailY) > 2) {
+      const trail = sky.createLinearGradient(tailX, tailY, x, y);
+      trail.addColorStop(0, star.color + "00");
+      trail.addColorStop(1, star.color + "df");
+      sky.globalAlpha = brightness * (.36 + .64 * Math.min(1, Math.abs(progress - midpoint) * 3));
+      sky.strokeStyle = trail;
+      sky.lineWidth = radius * 1.25;
+      sky.beginPath();
+      sky.moveTo(tailX, tailY);
+      sky.lineTo(x, y);
+      sky.stroke();
+    }
     sky.fillStyle = star.color;
-    sky.globalAlpha = 1 - star.depth * .7;
+    sky.globalAlpha = brightness;
     sky.beginPath();
     sky.arc(x, y, radius, 0, 2 * Math.PI);
     sky.fill();
@@ -222,7 +269,8 @@ let previousFrameTime = 0;
 function syncPlayback() {
   const activeVideo = videos[destination];
   videos.forEach((video, index) => {
-    if (index !== destination || !motionEnabled || !heroVisible || document.hidden) {
+    const inFlight = position !== destination && !reducedMotion.matches;
+    if ((index !== destination && !inFlight) || !motionEnabled || !heroVisible || document.hidden) {
       video.pause();
     } else {
       video.muted = true;
@@ -239,15 +287,15 @@ function ease(value) {
 }
 
 function drawSky() {
-  const dayDistance = ease(position / .52);
-  const nightDistance = ease((1 - position) / .52);
+  const dayDistance = ease(position / .59);
+  const nightDistance = ease((1 - position) / .59);
   const flight = Math.min(1, 2 * Math.min(position, 1 - position));
-  pulsar.style.opacity = 1 - dayDistance;
-  disc.style.opacity = 1 - nightDistance;
+  pulsar.style.opacity = 1 - ease((position - .09) / .34);
+  disc.style.opacity = 1 - ease((1 - position - .09) / .34);
   pulsar.style.transform = `scale(${1 - .72 * dayDistance}) translateX(${dayDistance * -12}%)`;
   disc.style.transform = `scale(${1 - .72 * nightDistance}) translateX(${nightDistance * 12}%)`;
-  stars.style.opacity = ease(flight / .76);
-  paintStars(flight);
+  stars.style.opacity = ease((flight - .09) / .61);
+  paintStars(position, flight);
 }
 
 function fly(time) {
@@ -257,6 +305,7 @@ function fly(time) {
   position += Math.sign(distance) * Math.min(step, Math.abs(distance));
   drawSky();
   skyFrame = position === destination ? 0 : requestAnimationFrame(fly);
+  if (!skyFrame) syncPlayback();
 }
 
 function travelTo(theme) {
@@ -267,6 +316,7 @@ function travelTo(theme) {
     skyFrame = 0;
     position = destination;
     drawSky();
+    syncPlayback();
   } else if (!skyFrame) {
     previousFrameTime = performance.now();
     skyFrame = requestAnimationFrame(fly);
