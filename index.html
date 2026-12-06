@@ -17,8 +17,9 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
-  <script src="assets/js/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <script src="assets/js/site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#home"><span class="orbit-mark" aria-hidden="true"></span> Chintan Patel</a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a><a href="#education">Education</a><a href="#cv">CV</a><a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
         <button id="theme" class="theme" type="button" hidden><span aria-hidden="true">☾</span> Night</button>
@@ -45,12 +46,12 @@
         <p class="hero-role">Junior Research Fellow · IIT Hyderabad<br>Visiting Project Student · TIFR Mumbai</p>
         <div class="actions">
           <a class="button primary" href="#research">Explore research <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="files/Chintan_Patel_CV.pdf">View CV <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#cv">View CV <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
       <div class="hero-scene" aria-hidden="true">
-        <div class="hero-stars"></div>
+        <canvas class="hero-stars"></canvas>
         <video id="nasa-disc" class="celestial-object" loop muted playsinline preload="metadata" poster="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_360_4k.00250_print.jpg">
           <source src="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_Sim_Stationary_1080.webm" type="video/webm">
           <source src="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_Sim_Stationary_1080.mp4" type="video/mp4">
@@ -118,20 +119,15 @@
         </figure>
       </article>
 
-      <h3 class="subheading">Observatories and software</h3>
+      <h3 class="subheading">X-ray telescopes and software</h3>
       <ul class="missions">
-        <li><a href="https://www.isro.gov.in/Astrosat_Spacecraft.html"><img src="https://heasarc.gsfc.nasa.gov/Images/misc_missions/astrosat1_deployed_configuration_sm.png" alt="" loading="lazy"><strong>AstroSat</strong><span>Spacecraft illustration · ISRO</span></a></li>
-        <li><a href="https://science.nasa.gov/mission/swift/"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2020/09/swift-640x480-1.png?fit=clip&amp;w=520" alt="" loading="lazy"><strong>Swift</strong><span>Spacecraft illustration · NASA</span></a></li>
-        <li><a href="https://svs.gsfc.nasa.gov/20266/"><img src="https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020266/BeautyShot2_00001_print.jpg" alt="" loading="lazy"><strong>NICER</strong><span>Instrument illustration · NASA Goddard</span></a></li>
-        <li><a href="https://science.nasa.gov/photojournal/artists-concept-of-nustar/"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia15/pia15265/PIA15265.jpg?fit=clip&amp;w=520" alt="" loading="lazy"><strong>NuSTAR</strong><span>Spacecraft illustration · NASA/JPL-Caltech</span></a></li>
-        <li><a href="https://science.nasa.gov/resource/rxte-rossi-x-ray-timing-explorer/"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/astro/universe/2023/09/RXTE-1.png?fit=clip&amp;w=520" alt="" loading="lazy"><strong>RXTE</strong><span>Spacecraft illustration · NASA</span></a></li>
+        <li class="mission-astrosat"><a href="https://www.isro.gov.in/Astrosat_Spacecraft.html"><span class="mission-art"><img src="https://heasarc.gsfc.nasa.gov/Images/misc_missions/astrosat1_deployed_configuration_sm.png" alt="" loading="lazy"></span><strong>AstroSat</strong><span>Spacecraft illustration · ISRO</span></a></li>
+        <li class="mission-swift"><a href="https://science.nasa.gov/mission/swift/"><span class="mission-art"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2020/09/swift-640x480-1.png?fit=clip&amp;w=520" alt="" loading="lazy"></span><strong>Swift</strong><span>Spacecraft illustration · NASA</span></a></li>
+        <li class="mission-nicer"><a href="https://svs.gsfc.nasa.gov/20266/"><span class="mission-art"><img src="https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020266/BeautyShot2_00001_print.jpg" alt="" loading="lazy"></span><strong>NICER</strong><span>Instrument illustration · NASA Goddard</span></a></li>
+        <li class="mission-nustar"><a href="https://science.nasa.gov/photojournal/artists-concept-of-nustar/"><span class="mission-art"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia15/pia15265/PIA15265.jpg?fit=clip&amp;w=520" alt="" loading="lazy"></span><strong>NuSTAR</strong><span>Spacecraft illustration · NASA/JPL-Caltech</span></a></li>
+        <li class="mission-rxte"><a href="https://science.nasa.gov/resource/rxte-rossi-x-ray-timing-explorer/"><span class="mission-art"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/astro/universe/2023/09/RXTE-1.png?fit=clip&amp;w=520" alt="" loading="lazy"></span><strong>RXTE</strong><span>Spacecraft illustration · NASA</span></a></li>
         <li><a class="software" href="https://heasarc.gsfc.nasa.gov/docs/software/lheasoft/"><strong>HEASoft</strong><span>NASA HEASARC tools for analysing X-ray data</span></a></li>
       </ul>
-
-      <figure class="star-image">
-        <a href="https://esahubble.org/images/heic1510b/"><img src="https://cdn.esahubble.org/archives/images/large/heic1510b.jpg" alt="Thousands of bright stars crowded together in the globular cluster 47 Tucanae" loading="lazy"></a>
-        <figcaption>The globular cluster 47 Tucanae. NASA, ESA, and the Hubble Heritage (STScI/AURA)–ESA/Hubble Collaboration. Acknowledgment: J. Mack (STScI) and G. Piotto (University of Padova, Italy). <a href="https://esahubble.org/images/heic1510b/">Image and credits ↗</a></figcaption>
-      </figure>
 
       <div class="subheading"><h3>Research projects</h3><p>Thesis and project reports from my MSc in astrophysics.</p></div>
       <div class="projects">
@@ -142,7 +138,16 @@
         <details><summary>X-ray pulsars and neutron star structure</summary><p>I measured the pulses of Her X-1 and PSR J0437−4715 and modelled how neutron star mass varies with radius. <a class="text-link" href="https://drive.google.com/file/d/1jBhsKyGMoBzIQOX8tYgr3IX7TQueFkz0/view">Pulsar report ↗</a> · <a class="text-link" href="https://drive.google.com/file/d/10ADmJ-g4TX9RYGRVo9rCnk8FkaP5z3U0/view">Neutron star structure report ↗</a></p></details>
       </div>
 
-      <div class="subheading reveal"><h3>At the Astronomical Society of India</h3><p>ASI 2024 poster presentation on the minor outburst of 4U 1630−47. <a class="text-link" href="https://drive.google.com/drive/folders/10N__IgfKImZ7jihyoVfsPXhqqN9Vr6zv">Poster and certificate ↗</a></p></div>
+      <section class="asi-banner" aria-labelledby="asi-title">
+        <div>
+          <h3 id="asi-title">Astronomical Society of India · 2024</h3>
+          <p>I presented our study of the minor outbursts of 4U 1630−47 at the ASI annual meeting.</p>
+          <div class="asi-links">
+            <a href="https://astron-soc.in/asi2024/abstractdetails/ASI2024_622">Conference abstract ↗</a>
+            <a href="https://drive.google.com/drive/folders/10N__IgfKImZ7jihyoVfsPXhqqN9Vr6zv">Poster and certificate ↗</a>
+          </div>
+        </div>
+      </section>
       <div class="gallery asi reveal" aria-label="ASI conference photos">
         <a href="assets/img/0.webp"><img src="assets/img/0.webp" alt="Chintan beside the Astronomical Society of India meeting sign" loading="lazy"><span>ASI annual meeting</span></a>
         <a href="assets/img/1.webp"><img src="assets/img/1.webp" alt="Chintan discussing a research poster with an attendee" loading="lazy"><span>Poster discussion</span></a>
@@ -150,6 +155,16 @@
         <a href="assets/img/4.webp"><img src="assets/img/4.webp" alt="Group photo in front of the Astronomical Society of India conference sign" loading="lazy"><span>Conference group</span></a>
       </div>
     </section>
+
+    <figure class="quote-band pillars">
+      <div class="shell">
+        <blockquote cite="https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/4278/Schwarzschild.pdf?sequence=1">
+          <p>“It is a wonderful thing that from such an abstract idea the Mercury anomaly emerges so stringently.”</p>
+        </blockquote>
+        <figcaption>Karl Schwarzschild, <a href="https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/4278/Schwarzschild.pdf?sequence=1">letter to Albert Einstein, 22 December 1915</a></figcaption>
+        <p class="image-credit"><a href="https://esahubble.org/images/heic1501a/">Pillars of Creation</a> · NASA, ESA/Hubble and the Hubble Heritage Team</p>
+      </div>
+    </figure>
 
     <section id="publications" class="section band" aria-labelledby="publications-title">
       <div class="shell">
@@ -173,11 +188,11 @@
 
     <section id="outreach" class="section band" aria-labelledby="outreach-title">
       <div class="shell">
-        <div class="section-heading"><h2 id="outreach-title">Outreach</h2><p>I lead stargazing sessions and practical workshops, and help audiences read and discuss current astrophysics research.</p></div>
+        <div class="section-heading"><h2 id="outreach-title">Outreach</h2><p>I lead stargazing sessions, hands-on workshops, and online astronomy lectures for audiences of all ages.</p></div>
         <div class="teaching-layout">
           <div class="teaching-list">
             <article><p class="eyebrow">Scientific Officer</p><h3>Starscapes</h3><p>I lead public observing sessions and design hands-on workshops that use demonstrations to make physics accessible.</p></article>
-            <article><p class="eyebrow">Senior Scientific Officer</p><h3>Stargazing Mumbai</h3><p>I lead discussions of astronomy papers, helping participants work through the observations, methods, and evidence behind the results.</p></article>
+            <article><p class="eyebrow">Senior Scientific Officer</p><h3>Stargazing Mumbai</h3><p>I worked as an astronomy communicator, giving online lectures for children, teens, and adults. I introduced audiences to the night sky and explained astronomy topics in everyday language.</p></article>
             <article><h3>Science events and discussion groups</h3><p>As events head for Sigma Phi, I helped organise seminars and public lectures. I also co-founded an astrophysics discussion club at St. Xavier’s College.</p></article>
           </div>
           <div class="gallery teaching-gallery" aria-label="Outreach photos">
@@ -189,6 +204,16 @@
       </div>
     </section>
 
+    <figure class="quote-band tarantula">
+      <div class="shell">
+        <blockquote cite="https://www.planetary.org/articles/the-pale-blue-dot">
+          <p>“That’s here. That’s home. That’s us.”</p>
+        </blockquote>
+        <figcaption>Carl Sagan, <a href="https://www.planetary.org/articles/the-pale-blue-dot"><cite>Pale Blue Dot</cite></a></figcaption>
+        <p class="image-credit"><a href="https://esawebb.org/images/weic2212a/">Tarantula Nebula</a> · NASA, ESA, CSA, and STScI</p>
+      </div>
+    </figure>
+
     <section id="education" class="section band" aria-labelledby="education-title">
       <div class="shell">
         <div class="section-heading reveal"><h2 id="education-title">Academic background</h2></div>
@@ -196,7 +221,19 @@
           <article><p class="eyebrow">2020–2022</p><div><h3>St. Xavier’s College, Mumbai</h3><p>MSc Physics, specialising in Astrophysics · Thesis on the 1999 outburst of 4U 1630−47</p></div></article>
           <article><p class="eyebrow">2016–2019</p><div><h3>K. J. Somaiya College of Science &amp; Commerce, Mumbai</h3><p>BSc · Physics</p></div></article>
         </div>
-        <div class="actions"><a class="button secondary" href="files/Chintan_Patel_CV.pdf" download>Download CV ↓</a></div>
+      </div>
+    </section>
+
+    <section id="cv" class="section shell" aria-labelledby="cv-title">
+      <div class="section-heading"><h2 id="cv-title">Curriculum vitae</h2></div>
+      <div class="actions cv-actions">
+        <a class="button primary" href="files/CV_Web.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <a class="button secondary" href="files/CV_Web.pdf" download>Download PDF ↓</a>
+      </div>
+      <div class="cv-preview" role="region" aria-label="Curriculum vitae preview, three pages" tabindex="0">
+        <img src="assets/img/cv-page-1.webp" width="1116" height="1579" loading="lazy" alt="CV page 1 of 3. Contact details, publications, research interests, education and research experience.">
+        <img src="assets/img/cv-page-2.webp" width="1116" height="1579" loading="lazy" alt="CV page 2 of 3. Research experience, technical skills and projects.">
+        <img src="assets/img/cv-page-3.webp" width="1116" height="1579" loading="lazy" alt="CV page 3 of 3. Workshops, posters, coursework and work experience.">
       </div>
     </section>
 
@@ -204,8 +241,9 @@
       <div><h2 id="contact-title">Contact</h2><p>I welcome conversations about PhD opportunities in observational astrophysics, research collaborations, and astronomy teaching or outreach.</p></div>
       <div class="contact-links">
         <a class="text-link" href="mailto:chintanpatelhea@gmail.com">chintanpatelhea@gmail.com ↗</a>
-        <a class="text-link" href="https://orcid.org/0009-0006-8622-5471">ORCID ↗</a>
-        <a class="text-link" href="https://github.com/chintanpatelhea">GitHub ↗</a>
+        <a class="text-link" href="https://orcid.org/0009-0006-8622-5471"><img class="social-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/orcid.svg" alt="">ORCID ↗</a>
+        <a class="text-link" href="https://github.com/chintanpatelhea"><img class="social-logo" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" alt="">GitHub ↗</a>
+        <a class="text-link" href="https://www.linkedin.com/in/chintan-patel-68b025218/"><img class="social-logo" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/linkedin.svg" alt="">LinkedIn ↗</a>
       </div>
     </section>
   </main>
