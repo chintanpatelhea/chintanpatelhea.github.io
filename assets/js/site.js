@@ -126,7 +126,7 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
 
 const dialog = document.querySelector("#gallery-dialog");
 const galleryImage = document.querySelector("#gallery-image");
-const galleryCaption = document.querySelector("#gallery-caption");
+const galleryPosition = document.querySelector("#gallery-position");
 let currentGallery = [];
 let photoIndex = 0;
 let photoTrigger;
@@ -136,7 +136,7 @@ function showPhoto(index) {
   const link = currentGallery[photoIndex];
   galleryImage.src = link.href;
   galleryImage.alt = link.querySelector("img").alt;
-  galleryCaption.textContent = `${link.querySelector("span").textContent} · ${photoIndex + 1} of ${currentGallery.length}`;
+  galleryPosition.textContent = `Photo ${photoIndex + 1} of ${currentGallery.length}`;
 }
 
 if (typeof dialog.showModal === "function") {
