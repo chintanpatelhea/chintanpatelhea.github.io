@@ -18,8 +18,8 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=5">
-  <script src="assets/js/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script src="assets/js/site.js?v=6" defer></script>
 </head>
 <body>
   <canvas class="night-sky" aria-hidden="true"></canvas>
@@ -155,10 +155,10 @@
         </div>
       </section>
       <div class="gallery asi reveal" aria-label="ASI conference photos">
-        <a href="assets/img/0.webp"><img src="assets/img/0.webp" alt="Chintan beside the Astronomical Society of India meeting sign" loading="lazy"><span>ASI annual meeting</span></a>
-        <a href="assets/img/1.webp"><img src="assets/img/1.webp" alt="Chintan discussing a research poster with an attendee" loading="lazy"><span>Poster discussion</span></a>
-        <a href="assets/img/2.webp"><img src="assets/img/2.webp" alt="Chintan standing beside his conference poster" loading="lazy"><span>Poster session</span></a>
-        <a href="assets/img/4.webp"><img src="assets/img/4.webp" alt="Group photo in front of the Astronomical Society of India conference sign" loading="lazy"><span>Conference group</span></a>
+        <a href="assets/img/6.webp"><img src="assets/img/6.webp" alt="Chintan with four people at the Astronomical Society of India annual meeting" loading="lazy"></a>
+        <a href="assets/img/1.webp"><img src="assets/img/1.webp" alt="Chintan discussing a research poster with an attendee" loading="lazy"></a>
+        <a href="assets/img/2.webp"><img src="assets/img/2.webp" alt="Chintan standing beside his conference poster" loading="lazy"></a>
+        <a href="assets/img/4.webp"><img src="assets/img/4.webp" alt="Group photo in front of the Astronomical Society of India conference sign" loading="lazy"></a>
       </div>
     </section>
 
@@ -202,9 +202,9 @@
             <article><h3>Science events and discussion groups</h3><p>As events head for Sigma Phi, I helped organise seminars and public lectures. I also co-founded an astrophysics discussion club at St. Xavier’s College.</p></article>
           </div>
           <div class="gallery teaching-gallery" aria-label="Outreach photos">
-            <a href="assets/img/lec.webp"><img src="assets/img/lec.webp" alt="Chintan speaking on stage with a microphone" loading="lazy"><span>On stage</span></a>
-            <a href="assets/img/3.webp"><img src="assets/img/3.webp" alt="An audience in red shirts seated in an auditorium" loading="lazy"><span>Auditorium group</span></a>
-            <a href="assets/img/5.webp"><img src="assets/img/5.webp" alt="A group gathered on the steps outside a college building" loading="lazy"><span>Campus group</span></a>
+            <a href="assets/img/lec.webp"><img src="assets/img/lec.webp" alt="Chintan speaking on stage with a microphone" loading="lazy"></a>
+            <a href="assets/img/3.webp"><img src="assets/img/3.webp" alt="An audience in red shirts seated in an auditorium" loading="lazy"></a>
+            <a href="assets/img/5.webp"><img src="assets/img/5.webp" alt="A group gathered on the steps outside a college building" loading="lazy"></a>
           </div>
         </div>
       </div>
@@ -249,12 +249,12 @@
     <a class="text-link" href="#home">Back to top ↑</a>
   </footer>
 
-  <dialog id="gallery-dialog" aria-labelledby="gallery-caption">
+  <dialog id="gallery-dialog" aria-label="Photo viewer">
     <button class="dialog-close" type="button" aria-label="Close photo">×</button>
     <img id="gallery-image" alt="">
     <div class="dialog-controls">
       <button id="previous-photo" type="button" aria-label="Previous photo">←</button>
-      <p id="gallery-caption"></p>
+      <p id="gallery-position" class="screen-reader-only" role="status"></p>
       <button id="next-photo" type="button" aria-label="Next photo">→</button>
     </div>
   </dialog>
