@@ -18,7 +18,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=8">
+  <link rel="stylesheet" href="assets/css/site.css?v=9">
   <script src="assets/js/site.js?v=6" defer></script>
 </head>
 <body>
@@ -75,7 +75,50 @@
     </section>
 
     <section id="about" class="section shell about" aria-labelledby="about-title">
-      <figure class="portrait reveal"><img src="assets/img/Profile_Pic.webp" alt="Portrait of Chintan Patel outdoors" width="563" height="1000" loading="lazy"></figure>
+      <figure class="portrait reveal">
+        <svg viewBox="0 0 480 424" role="img" aria-labelledby="portrait-title">
+          <title id="portrait-title">Portrait of Chintan Patel outdoors, surrounded by an illustrated accretion disc</title>
+          <defs>
+            <clipPath id="portrait-circle">
+              <circle cx="240" cy="202" r="132"/>
+            </clipPath>
+            <linearGradient id="disc-light" x1="0%" y1="0%" x2="100%" y2="22%">
+              <stop offset="0%" stop-color="var(--disc-red)"/>
+              <stop offset="48%" stop-color="var(--disc-gold)"/>
+              <stop offset="100%" stop-color="var(--disc-red)"/>
+            </linearGradient>
+          </defs>
+
+          <circle class="portrait-halo" cx="240" cy="202" r="146"/>
+          <circle class="portrait-halo-outer" cx="240" cy="202" r="154"/>
+          <g fill="none" transform="rotate(-16 240 226)">
+            <ellipse class="disc-orbit" cx="240" cy="226" rx="221" ry="82"/>
+            <ellipse class="disc-outline" cx="240" cy="226" rx="199" ry="61"/>
+            <ellipse class="disc-band" cx="240" cy="226" rx="199" ry="61"/>
+            <ellipse class="disc-thread" cx="240" cy="226" rx="190" ry="49"/>
+            <ellipse class="disc-thread" cx="240" cy="226" rx="175" ry="39"/>
+          </g>
+
+          <image href="assets/img/Profile_Pic.webp" x="108" y="70" width="264" height="264"
+                 preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-circle)"/>
+          <circle class="portrait-rim" cx="240" cy="202" r="132"/>
+
+          <g fill="none" transform="rotate(-16 240 226)">
+            <path class="disc-outline" d="M41 226a199 61 0 0 0 398 0"/>
+            <path class="disc-band" d="M41 226a199 61 0 0 0 398 0"/>
+            <path class="disc-thread" d="M50 226a190 49 0 0 0 380 0"/>
+            <path class="disc-thread" d="M65 226a175 39 0 0 0 350 0"/>
+            <path class="disc-current" d="M47 226a193 55 0 0 0 386 0"/>
+          </g>
+          <g class="disc-sparks">
+            <path d="M91 91v16m-8-8h16M394 113v14m-7-7h14M384 323v15m-7.5-7.5h15M109 332v11m-5.5-5.5h11"/>
+            <circle cx="62" cy="140" r="2.6"/>
+            <circle cx="420" cy="173" r="3.1"/>
+            <circle cx="330" cy="378" r="2.5"/>
+            <circle cx="156" cy="364" r="2.1"/>
+          </g>
+        </svg>
+      </figure>
       <div class="reveal">
         <h2 id="about-title">About me</h2>
         <p>I’m Chintan Patel. I studied physics and astrophysics in Mumbai, where I also taught undergraduate physics and led public astronomy programmes. I enjoy helping people make sense of what they see through a telescope and connecting that experience to the physics behind it.</p>
