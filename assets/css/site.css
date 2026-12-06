@@ -96,9 +96,8 @@ h3 { font-size: clamp(1.35rem, 2.5vw, 2.08rem); line-height: 1.14; letter-spacin
 .gallery a { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: 6px; background: var(--band); }
 .gallery img { height: 100%; object-fit: cover; transition: transform .42s cubic-bezier(.22,1,.36,1); }
 .gallery a:hover img { transform: scale(1.07); }
-.gallery span { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, #100f18eb); color: white; padding: 26px 12px 9px; font-size: .74rem; font-weight: 650; }
 .asi a { height: clamp(170px, 24vw, 288px); }
-.asi a:first-child img { object-position: 70%; }
+.asi a:first-child img { object-position: center 18%; }
 .teaching-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: stretch; gap: clamp(20px, 5vw, 70px); }
 .teaching-list article { padding-block: 18px; border-top: 1px solid var(--line); }
 .teaching-gallery { grid-template: repeat(2, minmax(145px, 1fr)) / .8fr 1.2fr; }
@@ -121,7 +120,7 @@ dialog button { color: inherit; background: #262133; border: 1px solid #b8926d90
 dialog button:focus-visible { outline-color: #ffc38e; }
 .dialog-close { position: absolute; top: 17px; right: 17px; font-size: 1.15rem; }
 .dialog-controls { display: flex; justify-content: space-between; align-items: center; gap: 9px; margin-top: 9px; }
-.dialog-controls p { text-align: center; font-size: .85rem; }
+.screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .reveal.pending { opacity: 0; translate: 0 17px; }
 .reveal, .reveal.pending:focus-within { opacity: 1; translate: none; transition: translate .64s cubic-bezier(.2,.72,.22,1), opacity .64s; }
@@ -146,6 +145,7 @@ dialog button:focus-visible { outline-color: #ffc38e; }
   .teaching-layout { grid-template-columns: minmax(0, 1fr); }
   .asi { grid-template-columns: 1fr 1fr; }
   .asi a { height: clamp(160px, 34vw, 245px); }
+  .asi a:first-child img { object-fit: contain; }
   .papers li, .timeline article { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 17px; }
   .contact { display: block; }
   .contact-links { margin-top: 14px; }
@@ -346,15 +346,17 @@ html.theme-wipe::view-transition-new(root) { z-index: 2; }
 .asi-banner {
   display: grid;
   align-items: center;
-  min-height: 330px;
-  padding: clamp(24px,5vw,65px);
+  min-height: clamp(310px, 32vw, 403px);
+  padding: clamp(24px,4vw,52px);
   margin: 56px 0 15px;
   border-radius: 14px;
-  background: linear-gradient(90deg,#07101bf7 0%,#07101bf0 26%,#07101b85 65%,#07101b40),
-              url("../img/0.webp") center 54% / cover;
+  background:
+    linear-gradient(90deg, #07101b 24%, #07101bd9 34%, #07101b33 53%, transparent 70%),
+    linear-gradient(0deg, #07101b 0%, transparent 36%),
+    #07101b url("../img/0.webp") right top / 70% auto no-repeat;
   color: #fff;
 }
-.asi-banner > div { max-width: 440px; }
+.asi-banner > div { max-width: min(100%, 27ch); }
 .section .asi-banner p { margin: .65em 0; color: #f0f3f7; }
 .asi-links { display: flex; flex-wrap: wrap; gap: 5px 18px; }
 .asi-links a, .quote-band a { text-underline-offset: .18em; }
@@ -417,7 +419,14 @@ html.theme-wipe::view-transition-new(root) { z-index: 2; }
   .quote-band { min-height: 0; --photo-mask: linear-gradient(#000 34%,transparent 89%); }
   .quote-band::before, .tarantula::before { inset: 0 0 auto; height: 73%; }
   .quote-band .shell, .tarantula .shell { padding-block: clamp(175px,48vw,355px) 35px; justify-items: start; text-align: left; }
-  .asi-banner { background-position: 64% center; }
+  .asi-banner {
+    min-height: 0;
+    padding-top: max(150px, calc((100vw - 36px) * .43));
+    background:
+      linear-gradient(0deg, #07101b 32%, #07101b00 71%),
+      #07101b url("../img/0.webp") center top / 100% auto no-repeat;
+  }
+  .asi-banner > div { max-width: 100%; }
 }
 .mission-astrosat img { clip-path: polygon(2.41% 1.89%, 32.53% 25.16%, 32.13% 18.24%, 46.99% 11.32%, 48.19% 3.14%, 53.41% 1.89%, 57.43% 13.21%, 61.85% 13.84%, 67.07% 21.38%, 69.48% 35.85%, 69.88% 49.06%, 96.79% 68.55%, 91.97% 98.11%, 66.27% 83.02%, 65.86% 91.82%, 55.02% 98.11%, 48.19% 97.48%, 45.78% 100.00%, 40.96% 100.00%, 38.96% 96.23%, 30.52% 93.71%, 30.52% 51.57%, 10.44% 33.96%); }
 .mission-swift img { clip-path: polygon(3.85% 15.13%, 20.00% 11.79%, 26.92% 42.05%, 33.08% 45.13%, 31.92% 39.49%, 31.15% 30.26%, 37.50% 22.31%, 47.88% 19.74%, 57.69% 28.72%, 59.23% 27.69%, 62.31% 28.97%, 68.85% 34.87%, 65.00% 3.59%, 77.88% 0.51%, 83.46% 23.33%, 83.08% 24.62%, 89.42% 46.67%, 89.04% 47.44%, 96.15% 71.03%, 83.65% 75.64%, 77.50% 51.28%, 78.27% 50.26%, 75.96% 43.08%, 78.85% 44.62%, 73.85% 45.90%, 75.77% 48.97%, 75.38% 62.31%, 69.42% 73.85%, 56.15% 78.72%, 48.65% 69.49%, 43.08% 66.15%, 39.62% 61.03%, 38.27% 55.90%, 38.46% 50.26%, 31.35% 61.54%, 38.85% 93.08%, 22.31% 100.00%, 15.77% 70.51%, 15.96% 70.00%, 9.81% 42.31%); }
