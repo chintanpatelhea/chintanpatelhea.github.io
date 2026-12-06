@@ -17,8 +17,8 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <script src="assets/js/site.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,16 +49,12 @@
         </div>
       </div>
 
-      <figure class="hero-figure">
-        <div class="black-hole">
-          <canvas id="accretion" aria-hidden="true"></canvas>
-          <div class="figure-top"><span class="signal-light"></span> Accretion disc</div>
-          <button class="motion" id="motion" type="button" hidden>Pause animation</button>
-          <span class="crosshair crosshair-top" aria-hidden="true">+</span>
-          <span class="crosshair crosshair-bottom" aria-hidden="true">+</span>
-        </div>
-        <figcaption>Artist’s illustration of a black hole and its glowing disc</figcaption>
-      </figure>
+      <video id="nasa-disc" loop muted playsinline preload="auto" aria-hidden="true">
+        <source src="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_Sim_Stationary_1080.webm" type="video/webm">
+        <source src="https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_AccretionDisk_Sim_Stationary_1080.mp4" type="video/mp4">
+      </video>
+      <div class="hero-credit"><a href="https://svs.gsfc.nasa.gov/13326/">NASA’s Goddard Space Flight Center / Jeremy Schnittman</a>
+        <button id="motion" type="button" hidden>Pause motion</button></div>
     </section>
 
     <div class="instrument-bar">
@@ -84,30 +80,11 @@
       </div>
       <div class="research-grid">
         <article class="card reveal"><p class="eyebrow">GRS 1915+105</p><h3>What changes over a heartbeat?</h3><p>Using Swift and AstroSat, we split a heartbeat into five phases. The broadband spectra were consistent with a steady inner-disc temperature, while the hot corona changed substantially over the cycle.</p><a class="text-link" href="#paper-grs">Read the paper ↘</a></article>
-        <article class="card reveal"><p class="eyebrow">4U 1630−47</p><h3>From fast oscillations to heartbeats</h3><p>AstroSat data showed a continuous transition from a 3–5 Hz type-C quasi-periodic oscillation to heartbeat cycles lasting roughly 35–50 seconds.</p><a class="text-link" href="#explorer">Explore the variability ↘</a></article>
+        <article class="card reveal"><p class="eyebrow">4U 1630−47</p><h3>From fast oscillations to heartbeats</h3><p>AstroSat data showed a continuous transition from a 3–5 Hz type-C quasi-periodic oscillation to heartbeat cycles lasting roughly 35–50 seconds.</p><a class="text-link" href="#observations">View the observations ↘</a></article>
         <article class="card reveal"><p class="eyebrow">SXP 5.05</p><h3>A pulsar behind a changing disc</h3><p>We combined NICER X-ray measurements and OGLE optical monitoring to examine how the Be star’s disc and viewing geometry shaped the 2024 outburst.</p><a class="text-link" href="#paper-sxp">Read the paper ↘</a></article>
       </div>
 
-      <article id="explorer" class="explorer reveal" aria-labelledby="explorer-title">
-        <div>
-          <p class="eyebrow">Interactive light curve</p>
-          <h3 id="explorer-title">Explore a black hole heartbeat</h3>
-          <p>Change the variability state of 4U 1630−47 and compare the shape and timescale of its X-ray signal.</p>
-          <div id="chart-controls" hidden>
-            <fieldset id="states"><legend>Variability state</legend>
-              <label><input type="radio" name="state" value="qpo"> Type-C QPO</label>
-              <label><input type="radio" name="state" value="transition"> Transition</label>
-              <label><input type="radio" name="state" value="heartbeat" checked> Heartbeat</label>
-            </fieldset>
-            <p class="chart-caption" id="chart-description" aria-live="polite">Heartbeat cycles take roughly 35–50 seconds, with a sharp rise and a slower fade.</p>
-          </div>
-          <noscript><p>Heartbeat cycles take roughly 35–50 seconds. Enable JavaScript to compare the simulated signals.</p></noscript>
-        </div>
-        <figure class="chart" id="chart" hidden>
-          <canvas id="waveform" role="img" aria-label="Simulated light curve showing three heartbeat peaks"></canvas>
-          <figcaption>Simulated signals based on the reported variability states</figcaption>
-        </figure>
-      </article>
+      <h3 id="observations" class="subheading">Figures from the papers</h3><div class="paper-figures"><figure><a href="assets/img/4u-fig2.webp" aria-label="Enlarge 4U 1630−47 figure"><img loading="lazy" src="assets/img/4u-fig2.webp" alt="AstroSat light curves and power spectra track the transition from a type-C oscillation to the heartbeat state."></a><figcaption><strong>4U 1630−47</strong><p>AstroSat light curves and power spectra track the transition from a type-C oscillation to the heartbeat state.</p><a href="https://arxiv.org/abs/2511.01883">Fig. 2 · Patel et al., supplied preprint ↗</a></figcaption></figure><figure><a href="assets/img/grs-fig1.webp" aria-label="Enlarge GRS 1915+105 figure"><img loading="lazy" src="assets/img/grs-fig1.webp" alt="Eight Swift XRT light curves show how differently the same binary can vary across observing epochs."></a><figcaption><strong>GRS 1915+105</strong><p>Eight Swift XRT light curves show how differently the same binary can vary across observing epochs.</p><a href="https://doi.org/10.3847/1538-4357/ae877d">Fig. 1 · Akbari et al., ApJ ↗</a></figcaption></figure><figure><a href="assets/img/sxp-fig1.webp" aria-label="Enlarge SXP 5.05 figure"><img loading="lazy" src="assets/img/sxp-fig1.webp" alt="Intensity and hardness measurements across orbital phase during the 2024 outburst."></a><figcaption><strong>SXP 5.05</strong><p>Intensity and hardness measurements across orbital phase during the 2024 outburst.</p><a href="https://doi.org/10.1016/j.jheap.2026.100758">Fig. 1 · Patel et al., JHEAP ↗</a></figcaption></figure></div>
 
       <div class="subheading reveal"><h3>Selected projects</h3><p>Short research projects from my MSc in astrophysics.</p></div>
       <div class="projects reveal">
@@ -127,7 +104,7 @@
 
     <section id="publications" class="section band" aria-labelledby="publications-title">
       <div class="shell">
-        <div class="section-heading reveal"><p class="eyebrow">Publications</p><h2 id="publications-title">Selected <em>papers.</em></h2></div>
+        <div class="section-heading reveal"><h2 id="publications-title">Publications</h2></div>
         <ol class="papers">
           <li id="paper-sxp" class="reveal"><p class="eyebrow">Journal of High Energy Astrophysics · Vol. 56</p><div><h3>Circumstellar disc and X-ray variability in the Be/X-ray binary SXP 5.05 during its 2024 outburst</h3><p>Chintan Patel, Sayantan Bhattacharya, Karan Akbari, Rajapandi Nadar, Sudip Bhattacharyya &amp; Manojendu Choudhury</p></div><a class="text-link" href="https://doi.org/10.1016/j.jheap.2026.100758">Journal ↗</a></li>
           <li id="paper-grs" class="reveal"><p class="eyebrow">The Astrophysical Journal · 2026</p><div><h3>Probing Heartbeat Oscillations from the Black Hole X-Ray Binary GRS 1915+105 Using Spectral-timing Analysis</h3><p>Karan Akbari, Chintan Patel, Sayantan Bhattacharya, Sudip Bhattacharyya &amp; Manojendu Choudhury</p></div><a class="text-link" href="https://doi.org/10.3847/1538-4357/ae877d">Journal ↗</a></li>
@@ -168,7 +145,7 @@
     <section id="contact" class="section shell contact" aria-labelledby="contact-title">
       <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in <em>touch.</em></h2><p>Indian Institute of Technology Hyderabad, Telangana, India</p></div>
       <div class="contact-links">
-        <a class="text-link" href="mailto:chintan.patel@prjt.phy.iith.ac.in">Institutional email ↗</a>
+        <a class="text-link" href="mailto:chintanpatelhea@gmail.com">chintanpatelhea@gmail.com ↗</a>
         <a class="text-link" href="https://orcid.org/0009-0006-8622-5471">ORCID ↗</a>
         <a class="text-link" href="https://github.com/chintanpatelhea">GitHub ↗</a>
       </div>
