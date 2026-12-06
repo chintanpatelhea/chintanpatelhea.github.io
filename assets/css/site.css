@@ -385,7 +385,7 @@ html.theme-wipe::view-transition-new(root) { z-index: 2; }
 .quote-band blockquote { max-width: 24ch; margin: 0; font-size: clamp(1.95rem,4.4vw,3.55rem); line-height: 1.13; text-wrap: balance; }
 .quote-band figcaption { margin-top: 18px; font-size: 1rem; color: #e0e7ef; }
 .quote-band .image-credit { max-width: 45ch; margin-top: 18px; font-size: .81rem; color: #d2dae5; }
-.sombrero { --quote-image: url("https://cdn.esawebb.org/archives/images/screen/weic2427a.jpg"); --art-position: 52% center; }
+.carina { --quote-image: url("https://cdn.esawebb.org/archives/images/screen/weic2205a.jpg"); --art-position: 62% 54%; }
 .tarantula {
   --quote-image: url("https://cdn.esawebb.org/archives/images/screen/weic2212a.jpg");
   --photo-mask: linear-gradient(270deg, transparent 2%, #000 40%);
