@@ -13,17 +13,44 @@ function setTheme(theme) {
 }
 setTheme(root.dataset.theme);
 themeButton.hidden = false;
+let currentWipe;
+let chosenTheme = root.dataset.theme;
 themeButton.addEventListener("click", () => {
-  const next = root.dataset.theme === "night" ? "day" : "night";
-  setTheme(next);
-  try { localStorage.setItem("chintan-theme", next); } catch {}
-  travelTo(next);
+  chosenTheme = chosenTheme === "night" ? "day" : "night";
+  const next = chosenTheme;
+  const apply = () => {
+    if (chosenTheme !== next) return;
+    setTheme(next);
+    try { localStorage.setItem("chintan-theme", next); } catch {}
+    travelTo(next);
+  };
+  if (!document.startViewTransition || reducedMotion.matches || !motionEnabled) {
+    apply();
+    return;
+  }
+  currentWipe?.skipTransition();
+  const rect = themeButton.getBoundingClientRect();
+  const x = rect.x + rect.width / 2;
+  const y = rect.y + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add("theme-wipe");
+  const wipe = document.startViewTransition(apply);
+  currentWipe = wipe;
+  wipe.ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 950, easing: "cubic-bezier(.25,.7,.23,1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
+  wipe.finished.finally(() => {
+    if (currentWipe === wipe) root.classList.remove("theme-wipe");
+  }).catch(() => {});
 });
 
 const header = document.querySelector(".site-header");
 const nav = document.querySelector("#navigation");
 const menu = document.querySelector("#menu");
-const narrow = matchMedia("(max-width: 760px)");
+const narrow = matchMedia("(max-width: 820px)");
 header.classList.add("enhanced");
 function closeMenu() {
   nav.classList.remove("open");
@@ -145,6 +172,44 @@ const hero = document.querySelector("#home");
 const disc = document.querySelector("#nasa-disc");
 const pulsar = document.querySelector("#nasa-pulsar");
 const stars = document.querySelector(".hero-stars");
+const sky = stars.getContext("2d");
+const starColors = ["#e8efff", "#a7caff", "#fff0c5", "#ffc8a7", "#eecaff"];
+const points = Array.from({ length: 220 }, () => ({
+  x: (Math.random() - .5) * 2.2,
+  y: (Math.random() - .5) * 2.2,
+  depth: .25 + Math.random() * .75,
+  size: .45 + Math.random() * 1.6,
+  color: starColors[Math.floor(Math.random() * starColors.length)]
+}));
+let skyWidth = 0;
+let skyHeight = 0;
+let skyRatio = 1;
+function resizeSky() {
+  skyWidth = stars.clientWidth;
+  skyHeight = stars.clientHeight;
+  skyRatio = Math.min(devicePixelRatio || 1, 2);
+  stars.width = Math.round(skyWidth * skyRatio);
+  stars.height = Math.round(skyHeight * skyRatio);
+}
+function paintStars(flight) {
+  if (!sky || flight <= 0) return;
+  sky.setTransform(skyRatio, 0, 0, skyRatio, 0, 0);
+  sky.clearRect(0, 0, skyWidth, skyHeight);
+  const zoom = 2.65 - 1.8 * ease(flight);
+  for (const star of points) {
+    const scale = zoom / (star.depth + .46);
+    const x = skyWidth * (.57 + star.x * scale / 2);
+    const y = skyHeight * (.5 + star.y * scale / 2);
+    const radius = star.size * (1.17 - star.depth * .55);
+    sky.fillStyle = star.color;
+    sky.globalAlpha = 1 - star.depth * .7;
+    sky.beginPath();
+    sky.arc(x, y, radius, 0, 2 * Math.PI);
+    sky.fill();
+  }
+}
+resizeSky();
+if ("ResizeObserver" in window) new ResizeObserver(resizeSky).observe(stars);
 const motion = document.querySelector("#motion");
 const videos = [pulsar, disc];
 let motionEnabled = !reducedMotion.matches;
@@ -181,12 +246,12 @@ function drawSky() {
   disc.style.opacity = 1 - nightDistance;
   pulsar.style.transform = `scale(${1 - .72 * dayDistance}) translateX(${dayDistance * -12}%)`;
   disc.style.transform = `scale(${1 - .72 * nightDistance}) translateX(${nightDistance * 12}%)`;
-  stars.style.opacity = .84 * ease(flight / .87);
-  stars.style.transform = `scale(${1.45 - .45 * flight}) translateX(${(position - .5) * 14}%)`;
+  stars.style.opacity = ease(flight / .76);
+  paintStars(flight);
 }
 
 function fly(time) {
-  const step = Math.min(time - previousFrameTime, 40) / 1450;
+  const step = Math.min(time - previousFrameTime, 40) / 4600;
   previousFrameTime = time;
   const distance = destination - position;
   position += Math.sign(distance) * Math.min(step, Math.abs(distance));
