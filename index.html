@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Chintan Patel, Junior Research Fellow at IIT Hyderabad. Black hole X-ray binaries, accretion and high-energy astrophysics.">
-  <meta name="theme-color" content="#f8f6f1">
+  <meta name="theme-color" content="#e8f4ff">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Chintan Patel · High-energy astrophysics">
+  <meta property="og:title" content="Chintan Patel">
   <meta property="og:description" content="Black hole X-ray binaries, heartbeat oscillations and accretion.">
-  <title>Chintan Patel · High-energy astrophysics</title>
+  <title>Chintan Patel</title>
   <link rel="icon" href="assets/img/mark.png" type="image/png">
   <script>
     try {
@@ -18,16 +18,17 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
-  <script src="assets/js/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=5">
+  <script src="assets/js/site.js?v=5" defer></script>
 </head>
 <body>
+  <canvas class="night-sky" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#home"><span class="orbit-mark" aria-hidden="true"></span> Chintan Patel</a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a><a href="#education">Education</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#outreach">Outreach</a><a href="#education">Education</a><a href="files/CV_Web.pdf" target="_blank" rel="noopener">CV</a><a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
         <button id="theme" class="theme" type="button" hidden><span aria-hidden="true">☾</span> Night</button>
@@ -40,13 +41,18 @@
   <main id="main">
     <section id="home" class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> High-energy astrophysics</p>
         <h1 id="hero-title">Chintan Patel</h1>
-        <p class="hero-lede">I study black holes and neutron stars through their X-ray light. I’m seeking a PhD in observational astrophysics.</p>
+        <p class="hero-lede">I study stellar remnants that devour their companions, and the cosmic rhythms hidden in the light they emit.</p>
         <p class="hero-role">Junior Research Fellow · IIT Hyderabad<br>Visiting Project Student · TIFR Mumbai</p>
         <div class="actions">
           <a class="button primary" href="#research">Explore research <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="#cv">View CV <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="files/CV_Web.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-socials" role="group" aria-label="Contact and profiles">
+          <a href="mailto:chintanpatelhea@gmail.com" aria-label="Email" title="Email"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/envelope.svg" width="18" height="18" alt=""></a>
+          <a href="https://orcid.org/0009-0006-8622-5471" aria-label="ORCID" title="ORCID"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/orcid.svg" width="18" height="18" alt=""></a>
+          <a href="https://github.com/chintanpatelhea" aria-label="GitHub" title="GitHub"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" width="18" height="18" alt=""></a>
+          <a href="https://www.linkedin.com/in/chintan-patel-68b025218/" aria-label="LinkedIn" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/linkedin.svg" width="18" height="18" alt=""></a>
         </div>
       </div>
 
@@ -73,7 +79,7 @@
       <div class="reveal">
         <h2 id="about-title">About me</h2>
         <p>I’m Chintan Patel. I studied physics and astrophysics in Mumbai, where I also taught undergraduate physics and led public astronomy programmes. I enjoy helping people make sense of what they see through a telescope and connecting that experience to the physics behind it.</p>
-        <p>At IIT Hyderabad, I work with Prof. Mayukh Pahari on simulating and optically tracking low-Earth-orbit satellites. At TIFR Mumbai, I work on black hole X-ray binaries. I’m looking for a PhD group where I can build on my experience with telescope data and contribute to teaching and public outreach.</p>
+        <p>At IIT Hyderabad, I work with Prof. Mayukh Pahari on simulating and optically tracking low-Earth-orbit satellites. At TIFR Mumbai, I work on black hole X-ray binaries.</p>
         <a class="text-link" href="#education">Academic background <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -93,7 +99,7 @@
         </div>
         <figure>
           <a href="assets/img/4u-fig2.webp?v=3" aria-label="Open 4U 1630−47 figure at full size"><img loading="lazy" src="assets/img/4u-fig2.webp?v=3" alt="AstroSat observations show fast flickering in blue, a transition in green and slow heartbeat bursts in red."></a>
-          <figcaption>The top panel shows the three stages of the transition. The rows below show the brightness and the frequencies present in each stage. <a href="https://arxiv.org/abs/2511.01883">Figure 2 · Patel et al. preprint ↗</a></figcaption>
+          <figcaption>The top panel shows the three stages of the transition. The rows below show the brightness and the frequencies present in each stage. <a href="https://arxiv.org/abs/2511.01883">Figure 2 · Patel et al., author-supplied preprint ↗</a><span class="figure-rights">Figure credit © 2026 The Authors.</span></figcaption>
         </figure>
       </article>
       <article class="study">
@@ -104,7 +110,7 @@
         </div>
         <figure>
           <a href="assets/img/grs-fig1.webp?v=3" aria-label="Open GRS 1915+105 figure at full size"><img loading="lazy" src="assets/img/grs-fig1.webp?v=3" alt="Eight Swift XRT plots of brightness over time, with repetitive heartbeat peaks in the first panel."></a>
-          <figcaption>Eight examples from Swift show the range of brightness patterns in this system. The first panel shows the heartbeat pattern. <a href="https://doi.org/10.3847/1538-4357/ae877d">Figure 1 · Akbari et al. ↗</a></figcaption>
+          <figcaption>Eight examples from Swift show the range of brightness patterns in this system. The first panel shows the heartbeat pattern. <a href="https://doi.org/10.3847/1538-4357/ae877d">Figure 1 · Akbari et al., <cite>The Astrophysical Journal</cite> ↗</a><span class="figure-rights">© 2026 The Authors. Published by the American Astronomical Society. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Extracted from the published page and converted to WebP.</span></figcaption>
         </figure>
       </article>
       <article class="study">
@@ -115,7 +121,7 @@
         </div>
         <figure>
           <a href="assets/img/sxp-fig1.webp?v=3" aria-label="Open SXP 5.05 figure at full size"><img loading="lazy" src="assets/img/sxp-fig1.webp?v=3" alt="Four panels showing X-ray intensity and the relative strength of higher-energy X-rays over the orbit."></a>
-          <figcaption>NICER measured brightness and X-ray hardness, the balance between higher- and lower-energy X-rays, at different points in the orbit. <a href="https://doi.org/10.1016/j.jheap.2026.100758">Figure 1 · Patel et al. ↗</a></figcaption>
+          <figcaption>NICER measured brightness and X-ray hardness, the balance between higher- and lower-energy X-rays, at different points in the orbit. <a href="https://doi.org/10.1016/j.jheap.2026.100758">Figure 1 · Patel et al., <cite>Journal of High Energy Astrophysics</cite> ↗</a><span class="figure-rights">© 2026 Elsevier B.V. All rights reserved.</span></figcaption>
         </figure>
       </article>
 
@@ -224,19 +230,6 @@
       </div>
     </section>
 
-    <section id="cv" class="section shell" aria-labelledby="cv-title">
-      <div class="section-heading"><h2 id="cv-title">Curriculum vitae</h2></div>
-      <div class="actions cv-actions">
-        <a class="button primary" href="files/CV_Web.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
-        <a class="button secondary" href="files/CV_Web.pdf" download>Download PDF ↓</a>
-      </div>
-      <div class="cv-preview" role="region" aria-label="Curriculum vitae preview, three pages" tabindex="0">
-        <img src="assets/img/cv-page-1.webp" width="1116" height="1579" loading="lazy" alt="CV page 1 of 3. Contact details, publications, research interests, education and research experience.">
-        <img src="assets/img/cv-page-2.webp" width="1116" height="1579" loading="lazy" alt="CV page 2 of 3. Research experience, technical skills and projects.">
-        <img src="assets/img/cv-page-3.webp" width="1116" height="1579" loading="lazy" alt="CV page 3 of 3. Workshops, posters, coursework and work experience.">
-      </div>
-    </section>
-
     <section id="contact" class="section shell contact" aria-labelledby="contact-title">
       <div><h2 id="contact-title">Contact</h2><p>I welcome conversations about PhD opportunities in observational astrophysics, research collaborations, and astronomy teaching or outreach.</p></div>
       <div class="contact-links">
@@ -248,7 +241,13 @@
     </section>
   </main>
 
-  <footer class="shell"><span>Chintan Patel</span><a class="text-link" href="#home">Back to top ↑</a></footer>
+  <footer class="shell">
+    <div>
+      <p>© 2026 Chintan Patel. Website text and design.</p>
+      <p>Research figures and third-party media are credited at their point of use. Their source licences and rights terms apply.</p>
+    </div>
+    <a class="text-link" href="#home">Back to top ↑</a>
+  </footer>
 
   <dialog id="gallery-dialog" aria-labelledby="gallery-caption">
     <button class="dialog-close" type="button" aria-label="Close photo">×</button>
