@@ -17,7 +17,7 @@ themeButton.addEventListener("click", () => {
   const next = root.dataset.theme === "night" ? "day" : "night";
   setTheme(next);
   try { localStorage.setItem("chintan-theme", next); } catch {}
-
+  travelTo(next);
 });
 
 const header = document.querySelector(".site-header");
@@ -141,24 +141,88 @@ if (typeof dialog.showModal === "function") {
   dialog.addEventListener("close", () => photoTrigger?.focus({ preventScroll: true }));
 }
 
+const hero = document.querySelector("#home");
 const disc = document.querySelector("#nasa-disc");
+const pulsar = document.querySelector("#nasa-pulsar");
+const stars = document.querySelector(".hero-stars");
 const motion = document.querySelector("#motion");
-function updateMotionLabel() {
-  motion.hidden = false;
-  motion.textContent = disc.paused ? "Play motion" : "Pause motion";
+const videos = [pulsar, disc];
+let motionEnabled = !reducedMotion.matches;
+let heroVisible = true;
+let destination = root.dataset.theme === "night" ? 1 : 0;
+let position = destination;
+let skyFrame = 0;
+let previousFrameTime = 0;
+
+function syncPlayback() {
+  const activeVideo = videos[destination];
+  videos.forEach((video, index) => {
+    if (index !== destination || !motionEnabled || !heroVisible || document.hidden) {
+      video.pause();
+    } else {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  });
+  motion.textContent = motionEnabled ? "Pause motion" : "Play motion";
+  motion.hidden = activeVideo.error !== null;
 }
-function startDisc() {
-  disc.muted = true;
-  disc.play().catch(updateMotionLabel);
+
+function ease(value) {
+  const x = Math.max(0, Math.min(value, 1));
+  return x * x * (3 - 2 * x);
 }
-disc.addEventListener("loadeddata", updateMotionLabel);
-disc.addEventListener("play", updateMotionLabel);
-disc.addEventListener("pause", updateMotionLabel);
+
+function drawSky() {
+  const dayDistance = ease(position / .52);
+  const nightDistance = ease((1 - position) / .52);
+  const flight = Math.min(1, 2 * Math.min(position, 1 - position));
+  pulsar.style.opacity = 1 - dayDistance;
+  disc.style.opacity = 1 - nightDistance;
+  pulsar.style.transform = `scale(${1 - .72 * dayDistance}) translateX(${dayDistance * -12}%)`;
+  disc.style.transform = `scale(${1 - .72 * nightDistance}) translateX(${nightDistance * 12}%)`;
+  stars.style.opacity = .84 * ease(flight / .87);
+  stars.style.transform = `scale(${1.45 - .45 * flight}) translateX(${(position - .5) * 14}%)`;
+}
+
+function fly(time) {
+  const step = Math.min(time - previousFrameTime, 40) / 1450;
+  previousFrameTime = time;
+  const distance = destination - position;
+  position += Math.sign(distance) * Math.min(step, Math.abs(distance));
+  drawSky();
+  skyFrame = position === destination ? 0 : requestAnimationFrame(fly);
+}
+
+function travelTo(theme) {
+  destination = theme === "night" ? 1 : 0;
+  syncPlayback();
+  if (!motionEnabled || reducedMotion.matches || !heroVisible) {
+    cancelAnimationFrame(skyFrame);
+    skyFrame = 0;
+    position = destination;
+    drawSky();
+  } else if (!skyFrame) {
+    previousFrameTime = performance.now();
+    skyFrame = requestAnimationFrame(fly);
+  }
+}
+
 motion.addEventListener("click", () => {
-  if (disc.paused) startDisc();
-  else disc.pause();
+  motionEnabled = !motionEnabled;
+  travelTo(root.dataset.theme);
 });
 reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) disc.pause();
+  if (reducedMotion.matches) motionEnabled = false;
+  travelTo(root.dataset.theme);
 });
-if (!reducedMotion.matches) startDisc();
+document.addEventListener("visibilitychange", syncPlayback);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    if (heroVisible) syncPlayback();
+    else travelTo(root.dataset.theme);
+  }).observe(hero);
+}
+drawSky();
+syncPlayback();
