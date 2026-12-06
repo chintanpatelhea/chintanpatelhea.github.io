@@ -245,7 +245,7 @@ nav { column-gap: clamp(7px, 1.45vw, 23px); }
   transform-origin: 65% 50%;
 }
 .hero-stars {
-  background: #060a15 url("https://cdn.esahubble.org/archives/images/large/heic1510b.jpg") 65% center / cover;
+  background: #060a15;
   opacity: 0;
 }
 #nasa-disc { opacity: 0; }
@@ -275,10 +275,8 @@ nav { column-gap: clamp(7px, 1.45vw, 23px); }
 .study-copy p { margin-top: 12px; }
 .study figure { width: fit-content; max-width: 100%; }
 .study img { width: auto; height: auto; max-width: 100%; background: white; border-radius: 6px; cursor: zoom-in; }
-.study figcaption a, .star-image a { color: var(--accent); }
+.study figcaption a { color: var(--accent); }
 .papers strong { color: var(--ink); }
-.star-image { position: relative; margin-top: 24px; }
-.star-image img { aspect-ratio: 4/1; object-fit: cover; border-radius: 16px; }
 .missions { list-style: none; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; padding: 4px 0 20px; margin: 0; }
 .missions li { align-self: start; }
 .missions li:nth-child(even) { margin-top: 26px; }
@@ -325,8 +323,119 @@ nav { column-gap: clamp(7px, 1.45vw, 23px); }
   .hero-credit { font-size: .64rem; }
   .study { grid-template-columns: minmax(0,1fr); }
   .missions { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .star-image img { aspect-ratio: 2.2; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .site-header { background: var(--bg); backdrop-filter: none; border-color: var(--line); }
 }
+
+:root {
+  --sans: "Times New Roman", "Tinos", "Liberation Serif", serif;
+  --mono: var(--sans);
+}
+body { font-size: 1.125rem; }
+.site-header { border-radius: 16px; }
+.header-inner nav a { font-size: .96rem; }
+.hero h1 { letter-spacing: -.045em; }
+h2, h3 { letter-spacing: -.035em; }
+.hero-stars { z-index: 1; }
+html.theme-wipe body { transition: none; }
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-wipe::view-transition-old(root) { z-index: 1; }
+html.theme-wipe::view-transition-new(root) { z-index: 2; }
+.asi-banner {
+  display: grid;
+  align-items: center;
+  min-height: 330px;
+  padding: clamp(24px,5vw,65px);
+  margin: 56px 0 15px;
+  border-radius: 14px;
+  background: linear-gradient(90deg,#07101bf7 0%,#07101bf0 26%,#07101b85 65%,#07101b40),
+              url("../img/0.webp") center 54% / cover;
+  color: #fff;
+}
+.asi-banner > div { max-width: 440px; }
+.section .asi-banner p { margin: .65em 0; color: #f0f3f7; }
+.asi-links { display: flex; flex-wrap: wrap; gap: 5px 18px; }
+.asi-links a, .quote-band a { text-underline-offset: .18em; }
+.asi-banner a:focus-visible, .quote-band a:focus-visible { outline-color: #e0efff; }
+.quote-band {
+  --art-position: right center;
+  --photo-mask: linear-gradient(90deg, transparent 2%, #000 39%);
+  min-height: 440px;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  background: #071019;
+  color: #f6f2e9;
+}
+.quote-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 26%;
+  background: linear-gradient(0deg, #07101996, transparent 55%), var(--quote-image) var(--art-position) / cover;
+  -webkit-mask-image: var(--photo-mask);
+  mask-image: var(--photo-mask);
+}
+.quote-band .shell { padding-block: 55px; }
+.quote-band blockquote { max-width: 24ch; margin: 0; font-size: clamp(1.95rem,4.4vw,3.55rem); line-height: 1.13; text-wrap: balance; }
+.quote-band figcaption { margin-top: 18px; font-size: 1rem; color: #e0e7ef; }
+.quote-band .image-credit { max-width: 45ch; margin-top: 18px; font-size: .81rem; color: #d2dae5; }
+.pillars { --quote-image: url("https://cdn.esahubble.org/archives/images/screen/heic1501a.jpg"); }
+.tarantula {
+  --quote-image: url("https://cdn.esawebb.org/archives/images/screen/weic2212a.jpg");
+  --photo-mask: linear-gradient(270deg, transparent 2%, #000 40%);
+  --art-position: left center;
+}
+.tarantula::before { inset: 0 25% 0 0; }
+.tarantula .shell { display: grid; justify-items: end; text-align: right; }
+.missions a { min-height: 176px; align-items: center; justify-content: center; text-align: center; }
+.missions .mission-art { display: grid; place-items: center; width: 100%; min-height: 97px; margin: 0; padding: 10px; }
+.missions .mission-art img { width: auto; height: auto; max-width: 100%; max-height: 92px; aspect-ratio: auto; background: none; }
+.missions .mission-art { filter: drop-shadow(0 4px 4px #0003); }
+.cv-actions { margin: 0 0 16px; }
+.cv-preview {
+  max-width: 900px;
+  max-height: min(76svh, 750px);
+  overflow: auto;
+  background: var(--band);
+  padding: clamp(8px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  gap: 18px;
+}
+.cv-preview img { height: auto; box-shadow: 0 4px 12px #0002; }
+.contact-links .text-link { display: inline-flex; align-items: center; gap: 6px; }
+.social-logo { width: 1.15em; height: 1.15em; object-fit: contain; padding: 2px; background: #fff; border-radius: 3px; }
+
+@media (max-width: 1020px) {
+  .header-inner { gap: 10px; }
+  .header-inner nav { column-gap: .68rem; }
+  .header-inner nav a { font-size: .91rem; }
+}
+@media (max-width: 820px) {
+  .header-inner { min-height: 60px; }
+  .site-header.enhanced nav {
+    width: 100%; position: absolute; top: calc(100% + 7px); left: 0;
+    padding: 10px 18px; border: 1px solid var(--glass-edge);
+    border-radius: 14px; background: var(--bg); box-shadow: 0 14px 32px #0003;
+    justify-content: start; display: none;
+  }
+  .site-header.enhanced nav.open { display: flex; }
+}
+@media (max-width: 760px) {
+  .quote-band { min-height: 0; --photo-mask: linear-gradient(#000 34%,transparent 89%); }
+  .quote-band::before, .tarantula::before { inset: 0 0 auto; height: 73%; }
+  .quote-band .shell, .tarantula .shell { padding-block: clamp(175px,48vw,355px) 35px; justify-items: start; text-align: left; }
+  .asi-banner { background-position: 64% center; }
+  .cv-preview { max-height: 72svh; }
+}
+.mission-astrosat img { clip-path: polygon(2.41% 1.89%, 32.53% 25.16%, 32.13% 18.24%, 46.99% 11.32%, 48.19% 3.14%, 53.41% 1.89%, 57.43% 13.21%, 61.85% 13.84%, 67.07% 21.38%, 69.48% 35.85%, 69.88% 49.06%, 96.79% 68.55%, 91.97% 98.11%, 66.27% 83.02%, 65.86% 91.82%, 55.02% 98.11%, 48.19% 97.48%, 45.78% 100.00%, 40.96% 100.00%, 38.96% 96.23%, 30.52% 93.71%, 30.52% 51.57%, 10.44% 33.96%); }
+.mission-swift img { clip-path: polygon(3.85% 15.13%, 20.00% 11.79%, 26.92% 42.05%, 33.08% 45.13%, 31.92% 39.49%, 31.15% 30.26%, 37.50% 22.31%, 47.88% 19.74%, 57.69% 28.72%, 59.23% 27.69%, 62.31% 28.97%, 68.85% 34.87%, 65.00% 3.59%, 77.88% 0.51%, 83.46% 23.33%, 83.08% 24.62%, 89.42% 46.67%, 89.04% 47.44%, 96.15% 71.03%, 83.65% 75.64%, 77.50% 51.28%, 78.27% 50.26%, 75.96% 43.08%, 78.85% 44.62%, 73.85% 45.90%, 75.77% 48.97%, 75.38% 62.31%, 69.42% 73.85%, 56.15% 78.72%, 48.65% 69.49%, 43.08% 66.15%, 39.62% 61.03%, 38.27% 55.90%, 38.46% 50.26%, 31.35% 61.54%, 38.85% 93.08%, 22.31% 100.00%, 15.77% 70.51%, 15.96% 70.00%, 9.81% 42.31%); }
+.mission-nicer img { clip-path: polygon(27.15% 34.55%, 28.42% 32.12%, 29.39% 27.26%, 31.54% 26.04%, 34.86% 28.82%, 37.60% 30.56%, 43.65% 33.51%, 51.17% 42.01%, 51.37% 43.92%, 52.25% 44.10%, 52.15% 49.48%, 48.14% 65.62%, 45.51% 67.71%, 33.01% 66.84%, 30.86% 63.72%, 29.69% 62.67%, 26.56% 58.85%, 25.10% 54.34%, 25.39% 48.96%); }
+.mission-nustar img { clip-path: polygon(0.38% 51.54%, 1.54% 45.39%, 3.46% 43.00%, 7.50% 40.61%, 9.42% 41.30%, 7.88% 39.59%, 18.65% 3.41%, 27.50% 7.85%, 23.08% 26.62%, 20.38% 35.84%, 13.65% 42.66%, 11.35% 41.98%, 9.23% 44.37%, 12.50% 45.05%, 78.46% 50.85%, 80.77% 46.76%, 85.00% 44.71%, 85.00% 43.00%, 90.00% 42.66%, 90.00% 45.05%, 94.81% 44.71%, 98.08% 52.90%, 99.62% 64.85%, 96.92% 73.04%, 97.31% 86.35%, 92.88% 97.61%, 85.77% 96.25%, 84.81% 94.54%, 77.12% 92.15%, 71.15% 87.03%, 71.92% 75.77%, 76.15% 68.94%, 10.96% 54.95%, 9.42% 60.41%, 5.58% 61.43%, 2.31% 57.68%); }
+.mission-rxte img { clip-path: polygon(0.00% 79.20%, 0.96% 57.87%, 0.96% 39.96%, 24.23% 39.06%, 19.42% 30.92%, 26.15% 24.59%, 29.81% 11.21%, 29.04% 10.13%, 25.96% 10.31%, 25.19% 7.59%, 22.50% 11.21%, 20.96% 10.13%, 18.65% 3.25%, 20.00% 2.17%, 25.38% 3.98%, 25.58% 3.25%, 26.15% 0.36%, 28.85% 0.00%, 33.46% 1.27%, 36.73% 7.78%, 33.85% 9.22%, 34.81% 11.03%, 37.50% 13.56%, 56.73% 13.38%, 72.50% 39.60%, 72.69% 35.08%, 99.81% 33.63%, 99.81% 47.92%, 94.81% 48.82%, 99.81% 48.46%, 99.81% 63.11%, 95.77% 64.01%, 99.81% 63.47%, 99.81% 76.67%, 72.50% 84.09%, 72.50% 66.00%, 71.35% 65.46%, 67.12% 74.32%, 44.81% 78.48%, 41.35% 71.07%, 41.35% 91.14%, 0.00% 100.00%); }
+.mission-nicer img { transform: translateX(10%) scale(2.45); transform-origin: 39% 48%; }
