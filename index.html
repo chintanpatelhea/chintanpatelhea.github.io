@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chintan Nitin Patel, Junior Research Fellow at IIT Hyderabad. Black hole X-ray binaries, accretion and high-energy astrophysics.">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Chintan Nitin Patel · High-energy astrophysics">
+  <meta property="og:description" content="Black hole X-ray binaries, heartbeat oscillations and accretion.">
+  <title>Chintan Nitin Patel · High-energy astrophysics</title>
+  <link rel="icon" href="assets/img/mark.png" type="image/png">
+  <script>
+    try {
+      if (localStorage.getItem('chintan-theme') === 'night') {
+        document.documentElement.dataset.theme = 'night';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home"><span class="orbit-mark" aria-hidden="true"></span> Chintan Patel</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme" class="theme" type="button" hidden><span aria-hidden="true">☾</span> Night</button>
+        <button id="menu" class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> High-energy astrophysics</p>
+        <h1 id="hero-title">Chintan<br><em>Nitin Patel</em></h1>
+        <p class="hero-lede">I study black holes by listening to the rhythms in their X-ray light.</p>
+        <p class="hero-role">Junior Research Fellow · IIT Hyderabad</p>
+        <div class="actions">
+          <a class="button primary" href="#research">Explore research <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="files/Chintan_Patel_CV.pdf">View CV <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="black-hole">
+          <canvas id="accretion" aria-hidden="true"></canvas>
+          <div class="figure-top"><span class="signal-light"></span> Accretion disc</div>
+          <button class="motion" id="motion" type="button" hidden>Pause animation</button>
+          <span class="crosshair crosshair-top" aria-hidden="true">+</span>
+          <span class="crosshair crosshair-bottom" aria-hidden="true">+</span>
+        </div>
+        <figcaption>Artist’s illustration of a black hole and its glowing disc</figcaption>
+      </figure>
+    </section>
+
+    <div class="instrument-bar">
+      <div class="shell"><p>Observatories used in my research</p><ul><li>AstroSat</li><li>Swift</li><li>NICER</li><li>NuSTAR</li><li>RXTE</li></ul></div>
+    </div>
+
+    <section id="about" class="section shell about" aria-labelledby="about-title">
+      <figure class="portrait reveal"><img src="assets/img/Profile_Pic.webp" alt="Portrait of Chintan Patel outdoors" width="563" height="1000" loading="lazy"></figure>
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">What X-rays tell us<br>about <em>black holes.</em></h2>
+        <p>I use X-ray timing and spectroscopy to study how matter falls onto black holes. In some binaries, the X-ray brightness surges and fades in a repeating pattern called a heartbeat. I look at how those patterns change to learn what is happening in the accretion flow.</p>
+        <p>I’m a Junior Research Fellow at IIT Hyderabad, working with Prof. Mayukh Pahari on orbital simulation and optical tracking of low-Earth-orbit satellites. I also work with collaborators at TIFR Mumbai on black hole X-ray binaries.</p>
+        <a class="text-link" href="#education">Academic background <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="research" class="section shell" aria-labelledby="research-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Research</p>
+        <h2 id="research-title">The rhythms of <em>accretion.</em></h2>
+        <p>From black hole heartbeats to neutron star pulsations, I study how compact binaries change over time and across wavelengths.</p>
+      </div>
+      <div class="research-grid">
+        <article class="card reveal"><p class="eyebrow">GRS 1915+105</p><h3>What changes over a heartbeat?</h3><p>Using Swift and AstroSat, we split a heartbeat into five phases. The broadband spectra were consistent with a steady inner-disc temperature, while the hot corona changed substantially over the cycle.</p><a class="text-link" href="#paper-grs">Read the paper ↘</a></article>
+        <article class="card reveal"><p class="eyebrow">4U 1630−47</p><h3>From fast oscillations to heartbeats</h3><p>AstroSat data showed a continuous transition from a 3–5 Hz type-C quasi-periodic oscillation to heartbeat cycles lasting roughly 35–50 seconds.</p><a class="text-link" href="#explorer">Explore the variability ↘</a></article>
+        <article class="card reveal"><p class="eyebrow">SXP 5.05</p><h3>A pulsar behind a changing disc</h3><p>We combined NICER X-ray measurements and OGLE optical monitoring to examine how the Be star’s disc and viewing geometry shaped the 2024 outburst.</p><a class="text-link" href="#paper-sxp">Read the paper ↘</a></article>
+      </div>
+
+      <article id="explorer" class="explorer reveal" aria-labelledby="explorer-title">
+        <div>
+          <p class="eyebrow">Interactive light curve</p>
+          <h3 id="explorer-title">Explore a black hole heartbeat</h3>
+          <p>Change the variability state of 4U 1630−47 and compare the shape and timescale of its X-ray signal.</p>
+          <div id="chart-controls" hidden>
+            <fieldset id="states"><legend>Variability state</legend>
+              <label><input type="radio" name="state" value="qpo"> Type-C QPO</label>
+              <label><input type="radio" name="state" value="transition"> Transition</label>
+              <label><input type="radio" name="state" value="heartbeat" checked> Heartbeat</label>
+            </fieldset>
+            <p class="chart-caption" id="chart-description" aria-live="polite">Heartbeat cycles take roughly 35–50 seconds, with a sharp rise and a slower fade.</p>
+          </div>
+          <noscript><p>Heartbeat cycles take roughly 35–50 seconds. Enable JavaScript to compare the simulated signals.</p></noscript>
+        </div>
+        <figure class="chart" id="chart" hidden>
+          <canvas id="waveform" role="img" aria-label="Simulated light curve showing three heartbeat peaks"></canvas>
+          <figcaption>Simulated signals based on the reported variability states</figcaption>
+        </figure>
+      </article>
+
+      <div class="subheading reveal"><h3>Selected projects</h3><p>Short research projects from my MSc in astrophysics.</p></div>
+      <div class="projects reveal">
+        <details><summary>Black hole spin in M33 X-8</summary><p>I fitted NuSTAR spectra with disc and Comptonisation models to estimate the spin of this ultraluminous X-ray source. I presented the project at PROBE 2025.</p></details>
+        <details><summary>Spectral and timing variability in GX 339−4</summary><p>I combined RXTE and NuSTAR observations to study changes in the X-ray spectrum and identify quasi-periodic oscillations across spectral states.</p></details>
+        <details><summary>X-ray pulsars and neutron star structure</summary><p>I studied pulsations from Her X-1 and PSR J0437−4715 and used a numerical stellar structure model to explore how neutron star mass varies with radius.</p></details>
+      </div>
+
+      <div class="subheading reveal"><h3>At the Astronomical Society of India</h3><p>ASI 2024 poster presentation on the minor outburst of 4U 1630−47.</p></div>
+      <div class="gallery asi reveal" aria-label="ASI conference photos">
+        <a href="assets/img/0.webp"><img src="assets/img/0.webp" alt="Chintan beside the Astronomical Society of India meeting sign" loading="lazy"><span>ASI annual meeting</span></a>
+        <a href="assets/img/1.webp"><img src="assets/img/1.webp" alt="Chintan discussing a research poster with an attendee" loading="lazy"><span>Poster discussion</span></a>
+        <a href="assets/img/2.webp"><img src="assets/img/2.webp" alt="Chintan standing beside his conference poster" loading="lazy"><span>Poster session</span></a>
+        <a href="assets/img/4.webp"><img src="assets/img/4.webp" alt="Group photo in front of the Astronomical Society of India conference sign" loading="lazy"><span>Conference group</span></a>
+      </div>
+    </section>
+
+    <section id="publications" class="section band" aria-labelledby="publications-title">
+      <div class="shell">
+        <div class="section-heading reveal"><p class="eyebrow">Publications</p><h2 id="publications-title">Selected <em>papers.</em></h2></div>
+        <ol class="papers">
+          <li id="paper-sxp" class="reveal"><p class="eyebrow">Journal of High Energy Astrophysics · Vol. 56</p><div><h3>Circumstellar disc and X-ray variability in the Be/X-ray binary SXP 5.05 during its 2024 outburst</h3><p>Chintan Patel, Sayantan Bhattacharya, Karan Akbari, Rajapandi Nadar, Sudip Bhattacharyya &amp; Manojendu Choudhury</p></div><a class="text-link" href="https://doi.org/10.1016/j.jheap.2026.100758">Journal ↗</a></li>
+          <li id="paper-grs" class="reveal"><p class="eyebrow">The Astrophysical Journal · 2026</p><div><h3>Probing Heartbeat Oscillations from the Black Hole X-Ray Binary GRS 1915+105 Using Spectral-timing Analysis</h3><p>Karan Akbari, Chintan Patel, Sayantan Bhattacharya, Sudip Bhattacharyya &amp; Manojendu Choudhury</p></div><a class="text-link" href="https://doi.org/10.3847/1538-4357/ae877d">Journal ↗</a></li>
+          <li class="reveal"><p class="eyebrow">Preprint · Submitted to MNRAS</p><div><h3>A continuous transition from Type-C quasi-periodic oscillations to the Heartbeat state in the black hole X-ray binary 4U 1630−47</h3><p>Chintan Patel, Sayantan Bhattacharya, Karan Akbari, Sudip Bhattacharyya &amp; Manojendu Choudhury</p></div><a class="text-link" href="https://arxiv.org/abs/2511.01883">arXiv ↗</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="teaching" class="section shell" aria-labelledby="teaching-title">
+      <div class="section-heading reveal"><p class="eyebrow">Teaching &amp; outreach</p><h2 id="teaching-title">Physics in the <em>classroom and beyond.</em></h2></div>
+      <div class="teaching-layout">
+        <div class="teaching-list reveal">
+          <article><p class="eyebrow">Undergraduate physics · 2022–2023</p><h3>Satish Pradhan Dnyanasadhana College</h3><p>I taught physics, supervised student projects and organised field visits, including a trip to the Giant Metrewave Radio Telescope.</p></article>
+          <article><p class="eyebrow">Public astronomy · Since 2024</p><h3>Starscapes</h3><p>I lead stargazing events and design hands-on workshops that let participants explore physics through demonstrations.</p></article>
+          <article><p class="eyebrow">Research discussions · Since 2022</p><h3>Stargazing Mumbai</h3><p>I lead discussions on astrophysics papers, with a focus on how researchers analyse observations and test their interpretations.</p></article>
+        </div>
+        <div class="gallery teaching-gallery reveal" aria-label="Teaching and outreach photos">
+          <a href="assets/img/lec.webp"><img src="assets/img/lec.webp" alt="Chintan speaking on stage with a microphone" loading="lazy"><span>On stage</span></a>
+          <a href="assets/img/3.webp"><img src="assets/img/3.webp" alt="An audience in red shirts seated in an auditorium" loading="lazy"><span>Auditorium group</span></a>
+          <a href="assets/img/5.webp"><img src="assets/img/5.webp" alt="A group gathered on the steps outside a college building" loading="lazy"><span>Campus group</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section band" aria-labelledby="education-title">
+      <div class="shell">
+        <div class="section-heading reveal"><p class="eyebrow">Education &amp; experience</p><h2 id="education-title">Academic <em>background.</em></h2></div>
+        <div class="timeline reveal">
+          <article><p class="eyebrow">Aug 2026–present</p><div><h3>IIT Hyderabad &amp; DRDO</h3><p>Junior Research Fellow · Orbital propagation and optical tracking, with Prof. Mayukh Pahari</p></div></article>
+          <article><p class="eyebrow">Since Sept 2024</p><div><h3>Tata Institute of Fundamental Research, Mumbai</h3><p>Research collaboration · X-ray timing and spectroscopy of GRS 1915+105 and 4U 1630−47</p></div></article>
+          <article><p class="eyebrow">2020–2022</p><div><h3>St. Xavier’s College, Mumbai</h3><p>MSc Physics, specialising in Astrophysics · Thesis on the 1999 outburst of 4U 1630−47</p></div></article>
+          <article><p class="eyebrow">2016–2019</p><div><h3>K. J. Somaiya College of Science &amp; Commerce, Mumbai</h3><p>BSc · Physics</p></div></article>
+        </div>
+        <div class="actions"><a class="button secondary" href="files/Chintan_Patel_CV.pdf" download>Download CV ↓</a></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section shell contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in <em>touch.</em></h2><p>Indian Institute of Technology Hyderabad, Telangana, India</p></div>
+      <div class="contact-links">
+        <a class="text-link" href="mailto:chintan.patel@prjt.phy.iith.ac.in">Institutional email ↗</a>
+        <a class="text-link" href="https://orcid.org/0009-0006-8622-5471">ORCID ↗</a>
+        <a class="text-link" href="https://github.com/chintanpatelhea">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>Chintan Nitin Patel</span><a class="text-link" href="#home">Back to top ↑</a></footer>
+
+  <dialog id="gallery-dialog" aria-labelledby="gallery-caption">
+    <button class="dialog-close" type="button" aria-label="Close photo">×</button>
+    <img id="gallery-image" alt="">
+    <div class="dialog-controls">
+      <button id="previous-photo" type="button" aria-label="Previous photo">←</button>
+      <p id="gallery-caption"></p>
+      <button id="next-photo" type="button" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
