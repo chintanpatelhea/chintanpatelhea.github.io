@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Public astronomy writing">
+  <meta name="theme-color" content="#e8f4ff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog | Chintan Patel">
+  <meta property="og:description" content="Public astronomy writing">
+  <link rel="canonical" href="https://chintanpatelhea.github.io/blog.html">
+  <title>Blog | Chintan Patel</title>
+  <link rel="icon" href="assets/img/mark.png" type="image/png">
+  <script>
+    try {
+      if (localStorage.getItem('chintan-theme') === 'night') document.documentElement.dataset.theme = 'night';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=11">
+  <script src="assets/js/site.js?v=7" defer></script>
+</head>
+<body class="inner-page">
+  <canvas class="night-sky" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">Chintan Patel</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="outreach.html">Outreach</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="education.html">Education</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cv" href="files/CV_Web.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme" class="theme" type="button" hidden><span aria-hidden="true">☾</span> Night</button>
+        <button id="menu" class="menu" type="button" aria-controls="mobile-navigation" aria-expanded="false" hidden>Menu</button>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+  <nav id="mobile-navigation" class="mobile-navigation" aria-label="Main navigation" hidden>
+    <a href="index.html#about">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="publications.html">Publications</a>
+    <a href="outreach.html">Outreach</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="education.html">Education</a>
+    <a href="contact.html">Contact</a>
+    <a class="nav-cv" href="files/CV_Web.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a>
+  </nav>
+  <main id="main">
+    <header class="section-cover" id="home" style="--image-focus: 50% 53%">
+      <div class="cover-scene">
+        <img src="https://cdn.esawebb.org/archives/images/screen/weic2205a.jpg" alt="" fetchpriority="high" decoding="async">
+        <div class="shell cover-copy">
+          <h1>Blog</h1>
+          <p>Public astronomy writing</p>
+        </div>
+      </div>
+      <p class="shell cover-credit"><a href="https://esawebb.org/images/weic2205a/">Cosmic Cliffs in the Carina Nebula</a> · NASA, ESA, CSA, and STScI · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+    </header>
+
+    <section id="blog" class="section shell" aria-labelledby="blog-title">
+      <div class="section-heading"><h2 id="blog-title">Astronomy writing</h2></div>
+      <article class="detail-card">
+        <p class="eyebrow">Stargazing Mumbai</p>
+        <h3>Five upcoming astronomical events</h3>
+        <p>My look at five events in Earth’s astronomical future and what observers in different generations might see.</p>
+        <a class="text-link" href="https://stargazingmumbai.in/astronomical-events-we-will-miss/">Read the article ↗</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>
+      <p>© 2026 Chintan Patel. Website text and design.</p>
+      <p>Research figures and third-party media are credited at their point of use. Their source licences and rights terms apply.</p>
+    </div>
+    <a class="text-link" href="#home">Back to top ↑</a>
+  </footer>
+</body>
+</html>

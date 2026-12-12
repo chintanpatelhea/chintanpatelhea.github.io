@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Stargazing, astronomy talks and hands-on workshops">
+  <meta name="theme-color" content="#e8f4ff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outreach | Chintan Patel">
+  <meta property="og:description" content="Stargazing, astronomy talks and hands-on workshops">
+  <link rel="canonical" href="https://chintanpatelhea.github.io/outreach.html">
+  <title>Outreach | Chintan Patel</title>
+  <link rel="icon" href="assets/img/mark.png" type="image/png">
+  <script>
+    try {
+      if (localStorage.getItem('chintan-theme') === 'night') document.documentElement.dataset.theme = 'night';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=11">
+  <script src="assets/js/site.js?v=7" defer></script>
+</head>
+<body class="inner-page">
+  <canvas class="night-sky" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">Chintan Patel</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="publications.html">Publications</a>
+        <a href="outreach.html" aria-current="page">Outreach</a>
+        <a href="blog.html">Blog</a>
+        <a href="education.html">Education</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cv" href="files/CV_Web.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme" class="theme" type="button" hidden><span aria-hidden="true">☾</span> Night</button>
+        <button id="menu" class="menu" type="button" aria-controls="mobile-navigation" aria-expanded="false" hidden>Menu</button>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+  <nav id="mobile-navigation" class="mobile-navigation" aria-label="Main navigation" hidden>
+    <a href="index.html#about">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="publications.html">Publications</a>
+    <a href="outreach.html" aria-current="page">Outreach</a>
+    <a href="blog.html">Blog</a>
+    <a href="education.html">Education</a>
+    <a href="contact.html">Contact</a>
+    <a class="nav-cv" href="files/CV_Web.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a>
+  </nav>
+  <main id="main">
+    <header class="section-cover" id="home" style="--image-focus: 48% 53%">
+      <div class="cover-scene">
+        <img src="https://cdn.esahubble.org/archives/images/screen/heic1502a.jpg" alt="" fetchpriority="high" decoding="async">
+        <div class="shell cover-copy">
+          <h1>Outreach</h1>
+          <p>Stargazing, astronomy talks and hands-on workshops</p>
+        </div>
+      </div>
+      <p class="shell cover-credit"><a href="https://esahubble.org/images/heic1502a/">Andromeda Galaxy</a> · NASA, ESA, J. Dalcanton, B. F. Williams, L. C. Johnson (University of Washington), the PHAT team, and R. Gendler · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+    </header>
+
+    <section id="outreach" class="section band" aria-labelledby="outreach-title">
+      <div class="shell">
+        <div class="section-heading"><h2 id="outreach-title">Stargazing and public talks</h2><p>I lead stargazing sessions, hands-on workshops, and online astronomy lectures for audiences of all ages.</p></div>
+        <div class="teaching-layout">
+          <div class="teaching-list">
+            <article><p class="eyebrow">Scientific Officer</p><h3>Starscapes</h3><p>I lead public observing sessions and design hands-on workshops that use demonstrations to make physics accessible.</p></article>
+            <article><p class="eyebrow">Senior Scientific Officer</p><h3>Stargazing Mumbai</h3><p>I worked as an astronomy communicator, giving online lectures for children, teens, and adults. I introduced audiences to the night sky and explained astronomy topics in everyday language.</p></article>
+            <article><h3>Science events and discussion groups</h3><p>As events head for Sigma Phi, I helped organise seminars and public lectures. I also co-founded an astrophysics discussion club at St. Xavier’s College.</p></article>
+          </div>
+          <div class="gallery teaching-gallery" aria-label="Outreach photos">
+            <a href="assets/img/lec.webp"><img src="assets/img/lec.webp" alt="Chintan speaking on stage with a microphone" loading="lazy"></a>
+            <a href="assets/img/3.webp"><img src="assets/img/3.webp" alt="An audience in red shirts seated in an auditorium" loading="lazy"></a>
+            <a href="assets/img/5.webp"><img src="assets/img/5.webp" alt="A group gathered on the steps outside a college building" loading="lazy"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>
+      <p>© 2026 Chintan Patel. Website text and design.</p>
+      <p>Research figures and third-party media are credited at their point of use. Their source licences and rights terms apply.</p>
+    </div>
+    <a class="text-link" href="#home">Back to top ↑</a>
+  </footer>
+  <dialog id="gallery-dialog" aria-label="Photo viewer">
+    <button class="dialog-close" type="button" aria-label="Close photo">×</button>
+    <img id="gallery-image" alt="">
+    <div class="dialog-controls">
+      <button id="previous-photo" type="button" aria-label="Previous photo">←</button>
+      <p id="gallery-position" class="screen-reader-only" role="status"></p>
+      <button id="next-photo" type="button" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
